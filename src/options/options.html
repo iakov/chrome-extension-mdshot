@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<!-- SPDX-License-Identifier: MIT -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chrome MD Saver — Options</title>
+<style>
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #1a1a1a;
+  background: #fafafa;
+  margin: 0;
+  padding: 24px 16px;
+}
+.container { max-width: 540px; margin: 0 auto; }
+h1 { font-size: 20px; font-weight: 600; margin: 0 0 4px; }
+p.sub { color: #666; margin: 0 0 24px; font-size: 13px; }
+fieldset {
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  background: #fff;
+  padding: 20px;
+  margin-bottom: 16px;
+}
+legend {
+  font-weight: 600;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #555;
+  padding: 0 8px;
+}
+.row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 36px;
+  gap: 12px;
+}
+.row + .row { margin-top: 12px; }
+.row label { flex: 1; }
+.row label small { display: block; color: #888; font-size: 12px; }
+select, input[type="text"] {
+  width: 180px;
+  padding: 6px 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 13px;
+  background: #fff;
+}
+input[type="checkbox"] { width: 18px; height: 18px; }
+.status {
+  text-align: center;
+  font-size: 13px;
+  color: #0a0;
+  opacity: 0;
+  transition: opacity .3s;
+  margin-top: 8px;
+}
+.status.visible { opacity: 1; }
+@media (prefers-color-scheme: dark) {
+  body { background: #1a1a1a; color: #e0e0e0; }
+  fieldset { background: #252525; border-color: #333; }
+  select, input[type="text"] { background: #333; color: #e0e0e0; border-color: #444; }
+  legend { color: #aaa; }
+  p.sub { color: #999; }
+  .row label small { color: #777; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>Chrome MD Saver</h1>
+  <p class="sub">Configure how pages are saved to Markdown.</p>
+
+  <fieldset>
+    <legend>Mode</legend>
+    <div class="row">
+      <label>
+        Extraction mode
+        <small>Full page preserves everything; Readable strips chrome/nav/ads.</small>
+      </label>
+      <select id="mode">
+        <option value="full-page">Full page</option>
+        <option value="readable">Readable (article)</option>
+      </select>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>Saving</legend>
+    <div class="row">
+      <label>
+        Default save action
+        <small>What happens when you click the toolbar icon.</small>
+      </label>
+      <select id="saveAction">
+        <option value="dialog">Save dialog</option>
+        <option value="download">Auto-download</option>
+        <option value="clipboard">Copy to clipboard</option>
+      </select>
+    </div>
+    <div class="row">
+      <label>
+        Filename pattern
+        <small>Use {title}, {url}, {date}, {time}.</small>
+      </label>
+      <input type="text" id="filenamePattern" value="{title}">
+    </div>
+    <div class="row">
+      <label>
+        Context menu
+        <small>Show "Save as Markdown" on right-click.</small>
+      </label>
+      <input type="checkbox" id="contextMenu">
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>Content</legend>
+    <div class="row">
+      <label>
+        Embed images
+        <small>How to include images in the saved file.</small>
+      </label>
+      <select id="embedImages">
+        <option value="link">Link (URL)</option>
+        <option value="base64">Base64 (inline)</option>
+        <option value="skip">Skip images</option>
+      </select>
+    </div>
+    <div class="row">
+      <label>
+        Include hidden elements
+        <small>Elements with display:none or hidden attribute.</small>
+      </label>
+      <input type="checkbox" id="includeHidden">
+    </div>
+  </fieldset>
+
+  <div id="status" class="status">Saved</div>
+</div>
+<script src="../common/config.js"></script>
+<script src="options.js"></script>
+</body>
+</html>

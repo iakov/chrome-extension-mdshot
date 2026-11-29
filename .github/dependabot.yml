@@ -1,0 +1,23 @@
+# For most projects, this configuration file means that pull requests will be
+# created for npm and GitHub Actions dependency updates monthly.
+# See https://docs.github.com/en/code-security/dependabot/dependabot-version-updates
+version: 2
+updates:
+  - package-ecosystem: 'github-actions'
+    directory: '/'
+    schedule:
+      interval: 'monthly'
+    groups:
+      actions:
+        patterns:
+          - '*'
+
+  - package-ecosystem: 'npm'
+    directory: '/'
+    schedule:
+      interval: 'monthly'
+    groups:
+      npm-dev:
+        dependency-type: 'development'
+      npm-prod:
+        dependency-type: 'production'
