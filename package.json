@@ -13,11 +13,11 @@
     "precommit": "npm run lint && npm run format:check"
   },
   "devDependencies": {
-    "@eslint/js": "^9.0.0",
-    "eslint": "^9.0.0",
-    "eslint-config-prettier": "^10.0.0",
-    "globals": "^17.14.0",
-    "prettier": "^3.0.0"
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
+    "eslint-config-prettier": "^10.2.0",
+    "globals": "^17.15.1",
+    "prettier": "^3.10.3"
   },
   "dependencies": {
     "@mozilla/readability": "^0.6.0",
